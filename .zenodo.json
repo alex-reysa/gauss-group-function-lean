@@ -1,0 +1,15 @@
+{
+  "title": "Accumulation points and small values of the group-theoretical Gauss function (Lean 4 formalization and paper)",
+  "upload_type": "software",
+  "description": "Paper and complete Lean 4 / Mathlib formalization: closed forms of the group-theoretical Gauss function f(G) = (1/|G|) sum_{H <= G} |Aut(H)| for rank-2 abelian p-groups, Z_{p^k} x Z_p^r and the modular p-groups; non-discreteness of Im(f) and infinite Cantor-Bendixson rank; classification of finite abelian groups with f(G) < 3; corrections to arXiv:2611.34371. Includes an independent exact Python verifier.",
+  "creators": [
+    {"name": "Rey Sanchez, Alejandro", "affiliation": "Independent Researcher, Switzerland"}
+  ],
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": ["group theory", "Gauss formula", "automorphism group", "accumulation points", "Lean 4", "formal verification"],
+  "related_identifiers": [
+    {"identifier": "https://arxiv.org/abs/2611.34371", "relation": "references", "resource_type": "publication-preprint"},
+    {"identifier": "https://arxiv.org/abs/2212.09055", "relation": "references", "resource_type": "publication-preprint"}
+  ]
+}

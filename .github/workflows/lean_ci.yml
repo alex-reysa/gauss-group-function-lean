@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: Lean 4 build, forbidden-token scan, axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with Lake (Mathlib cache)
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
+          test: false
+          lint: false
+
+      - name: Scan for sorry / admit / axiom / native_decide / unsafe
+        run: |
+          set -u
+          if grep -rnE '\bsorry\b|\badmit\b|^\s*axiom\s|native_decide|implemented_by|skipKernelTC|ofReduceBool|^\s*unsafe\s' --include='*.lean' GaussGroupF GaussGroupF.lean; then
+            echo "::error::Forbidden token found in Lean sources"
+            exit 1
+          fi
+          echo "No forbidden tokens."
+
+      - name: Print axioms of every headline theorem
+        run: |
+          set -u
+          lake env lean Axioms.lean 2>&1 | tee axioms.out
+          total=$(grep -c "depends on axioms" axioms.out || true)
+          echo "Headline theorems checked: $total"
+          test "$total" -ge 20
+          if grep "depends on axioms" axioms.out | grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]"; then
+            echo "::error::Non-standard axiom dependency"
+            exit 1
+          fi
+          if grep -qE "sorryAx|does not depend|error" axioms.out; then
+            echo "::error::Unexpected output in axiom audit"
+            exit 1
+          fi
+          echo "All headline theorems depend only on [propext, Classical.choice, Quot.sound]."
+
+  python:
+    name: Independent Python verification (standard library only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run verify.py
+        run: python3 verify.py

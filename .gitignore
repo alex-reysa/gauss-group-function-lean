@@ -1,0 +1,26 @@
+# Lean / Lake
+.lake/
+build/
+lake-packages/
+*.olean
+*.ilean
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# Python
+__pycache__/
+*.pyc
+.venv/
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+# local secrets (never commit)
+.env

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Accumulation points and small values of the group-theoretical Gauss function"
+type: software
+authors:
+  - family-names: "Rey Sanchez"
+    given-names: "Alejandro"
+    affiliation: "Independent Researcher, Switzerland"
+version: 1.0.0
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/alex-reysa/gauss-group-function-lean"
+keywords:
+  - group theory
+  - Gauss formula
+  - automorphism group
+  - accumulation points
+  - Lean 4
+  - formal verification
+abstract: >-
+  Paper and Lean 4 formalization: closed forms of the group-theoretical Gauss function
+  f(G) = (1/|G|) sum_{H <= G} |Aut(H)| for families of p-groups, non-discreteness and
+  infinite Cantor-Bendixson rank of Im(f), classification of finite abelian groups with
+  f(G) < 3, and corrections to arXiv:2611.34371.
+preferred-citation:
+  type: article
+  title: "Accumulation points and small values of the group-theoretical Gauss function"
+  authors:
+    - family-names: "Rey Sanchez"
+      given-names: "Alejandro"
+  year: 2026
+  notes: "Preprint"
