@@ -9,6 +9,7 @@
   "version": "1.0.0",
   "keywords": ["group theory", "Gauss formula", "automorphism group", "accumulation points", "Lean 4", "formal verification"],
   "related_identifiers": [
+    {"identifier": "https://arxiv.org/abs/2611.36760", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
     {"identifier": "https://arxiv.org/abs/2611.34371", "relation": "references", "resource_type": "publication-preprint"},
     {"identifier": "https://arxiv.org/abs/2212.09055", "relation": "references", "resource_type": "publication-preprint"}
   ]

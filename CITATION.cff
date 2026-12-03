@@ -29,4 +29,6 @@ preferred-citation:
     - family-names: "Rey Sanchez"
       given-names: "Alejandro"
   year: 2026
-  notes: "Preprint"
+  doi: "10.48550/arXiv.2611.36760"
+  url: "https://arxiv.org/abs/2611.36760"
+  notes: "arXiv:2611.36760 [math.GR]"

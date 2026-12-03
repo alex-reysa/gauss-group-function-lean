@@ -4,10 +4,11 @@
 [![Lean 4](https://img.shields.io/badge/Lean-v4.20.0-blue)](https://lean-lang.org)
 [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![Paper: CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.36760-b31b1b)](https://arxiv.org/abs/2611.36760)
 
 **Alejandro Rey Sanchez** (Independent Researcher, Switzerland)
 
-Paper (PDF): [`paper/main.pdf`](paper/main.pdf) · Source: [`paper/main.tex`](paper/main.tex) · arXiv bundle: [`arxiv/arxiv_submission.tar.gz`](arxiv/arxiv_submission.tar.gz)
+arXiv: [arXiv:2611.36760](https://arxiv.org/abs/2611.36760) [math.GR] · Paper (PDF): [`paper/main.pdf`](paper/main.pdf) · Source: [`paper/main.tex`](paper/main.tex) · arXiv bundle: [`arxiv/arxiv_submission.tar.gz`](arxiv/arxiv_submission.tar.gz)
 
 This repository contains the paper and a complete Lean 4 / Mathlib formalization of its main results,
 together with an independent exact Python verifier.
@@ -104,8 +105,11 @@ numerical claims are recomputed by the independent Python verifier.
   author       = {Rey Sanchez, Alejandro},
   title        = {Accumulation points and small values of the group-theoretical {G}auss function},
   year         = {2026},
-  howpublished = {\url{https://github.com/alex-reysa/gauss-group-function-lean}},
-  note         = {Preprint, with a Lean 4 formalization}
+  eprint       = {2611.36760},
+  archivePrefix = {arXiv},
+  primaryClass = {math.GR},
+  doi          = {10.48550/arXiv.2611.36760},
+  note         = {Lean 4 formalization: \url{https://github.com/alex-reysa/gauss-group-function-lean}}
 }
 ```
 
