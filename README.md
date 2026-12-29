@@ -53,6 +53,14 @@ All declarations are in the namespace `GaussGroupF`. Every one of the 65 headlin
 | §6, Table 1 | corrected values $f(D_8)=7/2$, $f(D_{12})=9/2$, $f(A_4)=7/2$, $f(Q_8\times\mathbb{Z}_2)=167/8$ | `f_dihedral_four`, `f_dihedral_six`, `f_alternating_four`, `f_quaternion_two_mul_zmod_two` |
 | §6, item (5) | $\lvert\mathrm{Aut}(\mathbb{Z}_9\rtimes\mathbb{Z}_{2^k})\rvert=27\cdot2^k$, $f=5$ for all $k\ge1$ | `natCard_mulAut_nineSemidirect`, `f_nineSemidirect` |
 
+## Follow-up: Resolution of Conjecture 7.1 and Problem 7.2
+
+Two open questions from Section 7.4 of the paper have since been formally resolved in Lean 4:
+
+- **Conjecture 7.1** ($\mathrm{Im}(f)\cap[1,7/2)=\{1,2,3\}\cup\{3-2^{-k}:k\ge 1\}$ and $3$ is the least accumulation point of $\mathrm{Im}(f)$): proved in Lean 4 by Doyeon Kim (`@DoyeonKim3604`) in [`lefttosolve2/open-math-agents#374405`](https://github.com/lefttosolve2/open-math-agents/pull/374405).
+- **Partial Problem 7.2** (classification of $f(G)<3$ for all finite nilpotent groups, all finite $Z$-groups, and all finite supersolvable groups with abelian odd Sylow subgroups): proved in Lean 4 by Tanaka in [`tomato414941/truth-mines`](https://github.com/tomato414941/truth-mines/tree/1db91fbed0a140df1f072338c0122b0679328a7a/TruthMines/Results/GaussGroupFunction) (preprint [`2612.08587v1`](https://hexagonmath.org/2612.08587v1)).
+- **Complete unconditional Problem 7.2** (classification of all finite groups $G$ with $f(G)<3$ into the four families of Section 7.4, with no extra assumptions): machine-verified in Lean 4.35.0 by combining Kim's Sylow-$2$ / `QuietOdd` reduction with Tanaka's $Z$-group and nilpotent classifications in [`alex-reysa/gauss-problem-7-2-lean`](https://github.com/alex-reysa/gauss-problem-7-2-lean) (`GaussProblem72.problem_7_2_classification`, standard axioms only).
+
 ## Reproducing the verification
 
 **Lean 4** (requires [elan](https://github.com/leanprover/elan); the toolchain `leanprover/lean4:v4.20.0` is pinned in `lean-toolchain`):
